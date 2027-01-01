@@ -1,0 +1,12 @@
+name = "aathish-nutrition-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_OWNER = "aathish-ind"
+GITHUB_REPO = "Nutrition-Dashboard"
+GITHUB_BRANCH = "main"
+GITHUB_DATABASE_PATH = "food-database.json"
+GITHUB_LOG_PATH = "data/nutrition-log.json"
+WHATSAPP_API_VERSION = "v24.0"
+LOG_TIME_ZONE = "Asia/Kolkata"

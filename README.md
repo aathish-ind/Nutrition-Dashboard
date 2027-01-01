@@ -1,51 +1,50 @@
-# Aathish — Nutrition Tracker
+# Aathish — Nutrition Dashboard
 
-A lightweight, standalone nutrition and weight tracker built with HTML, CSS and vanilla JavaScript.
+A read-only nutrition dashboard for Aathish, with a private WhatsApp AI bot that can add food entries to the shared GitHub nutrition log.
 
-## Open the app
-- Live tracker: https://aathish-ind.github.io/Nutrition-Dashboard/
+## Open the dashboard
 
-## Features
-- Daily food logging with calories, protein, carbohydrates and fat.
-- Daily calorie target of 1,800 kcal.
-- Macro progress cards and calorie ring.
-- Weight check-ins and a weight trend chart.
-- Calorie history and date-based history table.
-- JSON export for personal backups.
-- Browser-local storage; no account or server database required.
+- Live website: https://aathish-ind.github.io/Nutrition-Dashboard/
+- Food reference database: [food-database.json](food-database.json)
+- Shared food log: [data/nutrition-log.json](data/nutrition-log.json)
 
-## Food reference database
-The repository includes [food-database.json](food-database.json), a separate reference list for standard foods and their nutrition values.
+## WhatsApp AI Nutrition Bot
 
-- Store nutrition values with a clear basis: per 100 g, per 100 ml, or per serving.
-- Keep the source or verification note with each food entry when available.
-- Check this file before using a matching food's nutrition values; do not silently replace an existing entry with an estimate.
-- The database is a reference file in the repository. It does not automatically sync personal food logs or change the tracker UI.
-- The initial database is intentionally empty until foods and reliable values are supplied.
+The bot receives text food messages on WhatsApp, extracts food names and quantities, checks the saved food reference database, calculates nutrition from the stored values, and commits matched entries to the shared log. The dashboard reads that log and displays daily totals and history.
 
-Example entry:
-```json
-{
-  "id": "plain-oats",
-  "name": "Plain oats",
-  "aliases": ["rolled oats"],
-  "basis": "100 g",
-  "calories": 389,
-  "protein": 16.9,
-  "carbs": 66.3,
-  "fat": 6.9,
-  "source": "Add a reliable source or product label"
-}
-```
+- Bot source and setup guide: [bot/README.md](bot/README.md)
+- Cloudflare Worker: [bot/worker.js](bot/worker.js)
+- Cloudflare configuration: [bot/wrangler.toml](bot/wrangler.toml)
 
-## Run locally
-Download or clone the repository and open index.html in a modern browser. The main tracker is a standalone page and does not require a build step.
+The bot is designed for Cloudflare Workers Free, but OpenAI API usage and WhatsApp Business Platform usage may incur separate charges. A Cloudflare account, Meta WhatsApp Cloud API setup, OpenAI API key, and repository-scoped GitHub token are required before it can receive real messages.
 
-## Important data note
-Entries are stored in the browser on the device where they were entered. They are not automatically synced between devices. Export your data regularly.
+## Food database rules
 
-## Project files
-See [Project structure](docs/PROJECT_STRUCTURE.md), [Quick start](docs/QUICK_START.md), and [Backup and restore](docs/BACKUP_RESTORE.md).
+- The bot uses the serving quantity and nutrition values saved in [food-database.json](food-database.json).
+- AI extracts food names and quantities only; it does not make up nutrition values.
+- Foods that are not found, or quantities/units that cannot be matched, are not saved.
+- Add or correct foods in the reference database before logging them through WhatsApp.
 
-## Health note
-The calorie and macro numbers are user-configured tracking targets, not medical advice. Adjust targets with an appropriately qualified professional when needed.
+## Data flow
+
+`WhatsApp → Cloudflare Worker → OpenAI extraction → food-database.json → data/nutrition-log.json → GitHub Pages dashboard`
+
+## Security
+
+- API keys and tokens must be stored as Cloudflare Worker secrets, never in the public website or repository.
+- The bot accepts messages only from the phone number configured in its private `ALLOWED_WA_NUMBER` secret.
+- Incoming webhook signatures are verified before processing.
+- The dashboard is read-only; the bot writes the shared log through the GitHub Contents API.
+
+## Local preview
+
+Open `index.html` in a browser for the static layout. The live dashboard fetches `data/nutrition-log.json` from the published GitHub Pages site, so a local preview needs a local web server to load that JSON file.
+
+## Targets
+
+- Daily calorie limit: 1,800 kcal
+- Protein: 160 g
+- Carbohydrates: 155 g
+- Fat: 60 g
+
+These are the tracking targets configured for this dashboard, not a medical prescription.

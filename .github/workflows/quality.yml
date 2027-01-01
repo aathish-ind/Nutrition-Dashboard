@@ -24,3 +24,9 @@ jobs:
 
       - name: Validate main tracker HTML
         run: npx --yes html-validate index.html
+
+      - name: Validate WhatsApp bot JavaScript
+        run: node --input-type=module --check < bot/worker.js
+
+      - name: Validate nutrition data JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('food-database.json', 'utf8')); JSON.parse(require('node:fs').readFileSync('data/nutrition-log.json', 'utf8'))"

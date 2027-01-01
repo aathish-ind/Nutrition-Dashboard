@@ -3,8 +3,7 @@
 A lightweight, standalone nutrition and weight tracker built with HTML, CSS and vanilla JavaScript.
 
 ## Open the app
-- Live tracker: https://aathish-ind.github.io/Nutrition-Dashboard7/
-- Code-only editor: https://aathish-ind.github.io/Nutrition-Dashboard7/editor/
+- Live tracker: https://aathish-ind.github.io/Nutrition-Dashboard/
 
 ## Features
 - Daily food logging with calories, protein, carbohydrates and fat.

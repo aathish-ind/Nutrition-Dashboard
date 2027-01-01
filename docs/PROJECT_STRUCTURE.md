@@ -3,8 +3,6 @@
 ```text
 .
 ├── index.html              # Standalone nutrition tracker
-├── editor/
-│   └── index.html          # Separate code-only GitHub editor
 ├── docs/                   # User and maintainer documentation
 ├── tests/                  # Manual test plans and cases
 └── sample-data/            # Non-personal example data

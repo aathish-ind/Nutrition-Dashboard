@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "name": "Aathish's Food Database",
+  "description": "A maintained reference list of foods and their nutrition values. Add verified entries here before using them in the tracker.",
+  "nutritionBasis": "Values must state whether they are per 100 g, per 100 ml, or per serving.",
+  "foods": []
+}

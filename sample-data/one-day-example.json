@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "name": "Example user",
+    "note": "Illustrative test data only; not a real person's record."
+  },
+  "targets": {
+    "calories": 1800,
+    "protein": 160,
+    "carbs": 155,
+    "fat": 60
+  },
+  "days": {
+    "2027-01-01": {
+      "foods": [
+        {"name":"Sample breakfast (illustrative)","calories":350,"protein":22,"carbs":38,"fat":11},
+        {"name":"Sample lunch (illustrative)","calories":520,"protein":40,"carbs":55,"fat":15}
+      ],
+      "weight": null
+    }
+  }
+}

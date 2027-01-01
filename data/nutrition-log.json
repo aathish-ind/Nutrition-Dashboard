@@ -2,45 +2,5 @@
   "schemaVersion": 1,
   "name": "Aathish Nutrition Log",
   "description": "Food entries saved by the nutrition tracker.",
-  "entries": [
-    {
-      "id": "chatgpt-2027-01-01-eggs-6",
-      "date": "2027-01-01",
-      "logged_at": "2027-01-01T16:45:00.000Z",
-      "food": "Whole Eggs",
-      "quantity": 6,
-      "unit": "eggs",
-      "serving_reference": {
-        "quantity": 6,
-        "unit": "eggs"
-      },
-      "nutrition": {
-        "calories_kcal": 430,
-        "protein_g": 38,
-        "carbs_g": 2,
-        "fat_g": 29
-      },
-      "source": "ChatGPT"
-    },
-    {
-      "id": "chatgpt-2027-01-01-oats-100g",
-      "date": "2027-01-01",
-      "logged_at": "2027-01-01T16:45:00.000Z",
-      "food": "Oats",
-      "quantity": 100,
-      "unit": "g",
-      "serving_reference": {
-        "quantity": 100,
-        "unit": "g"
-      },
-      "nutrition": {
-        "calories_kcal": 393,
-        "protein_g": 27,
-        "carbs_g": 55,
-        "fat_g": 8.15,
-        "fiber_g": 9.75
-      },
-      "source": "ChatGPT"
-    }
-  ]
+  "entries": []
 }

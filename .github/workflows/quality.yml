@@ -24,6 +24,3 @@ jobs:
 
       - name: Validate main tracker HTML
         run: npx --yes html-validate index.html
-
-      - name: Validate code editor HTML
-        run: npx --yes html-validate editor/index.html

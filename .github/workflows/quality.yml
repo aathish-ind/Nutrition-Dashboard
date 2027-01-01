@@ -1,0 +1,29 @@
+name: Website quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate main tracker HTML
+        run: npx --yes html-validate index.html
+
+      - name: Validate code editor HTML
+        run: npx --yes html-validate editor/index.html

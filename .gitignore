@@ -1,0 +1,11 @@
+# Local editor and test artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+coverage/
+playwright-report/
+test-results/

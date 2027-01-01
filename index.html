@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -250,6 +250,13 @@ tbody td.empty::before{content:none}
   .goal-stats{grid-template-columns:1fr 1fr;gap:8px}
   .goal-stat b{font-size:17px}
 }
+
+.brand-muted{color:var(--muted);font-weight:500}
+.dot-protein{background:var(--teal)}
+.dot-carbs{background:var(--indigo)}
+.dot-fat{background:var(--pink)}
+.split-spaced{margin-top:20px}
+.goal-stats.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -258,7 +265,7 @@ tbody td.empty::before{content:none}
 <main class="wrap">
 
 <header class="header">
-  <div class="brand"><span class="brand-mark">N</span><span>Aathish <span style="color:var(--muted);font-weight:500">| Nutrition Tracker</span></span></div>
+  <div class="brand"><span class="brand-mark">N</span><span>Aathish <span class="brand-muted">| Nutrition Tracker</span></span></div>
   <div class="date" id="todayLabel"></div>
 </header>
 
@@ -284,12 +291,12 @@ tbody td.empty::before{content:none}
     <h1>Daily overview</h1>
     <p>Track your food intake, nutrition targets and weight progress.</p>
     <div class="hero-stats">
-      <div class="chip"><i style="background:var(--teal)"></i>Protein <b id="heroProtein">0 g</b></div>
-      <div class="chip"><i style="background:var(--indigo)"></i>Carbs <b id="heroCarbs">0 g</b></div>
-      <div class="chip"><i style="background:var(--pink)"></i>Fat <b id="heroFat">0 g</b></div>
+      <div class="chip"><i class="dot-protein"></i>Protein <b id="heroProtein">0 g</b></div>
+      <div class="chip"><i class="dot-carbs"></i>Carbs <b id="heroCarbs">0 g</b></div>
+      <div class="chip"><i class="dot-fat"></i>Fat <b id="heroFat">0 g</b></div>
       <div class="chip">Latest weight <b id="heroWeight">91.2 kg</b></div>
     </div>
-    <div class="split" style="margin-top:20px">
+    <div class="split split-spaced">
       <div class="split-head"><span>Calorie split from macros</span><span id="splitTotal">0 kcal</span></div>
       <div class="split-bar">
         <span class="split-p" id="splitP"></span>
@@ -374,9 +381,9 @@ tbody td.empty::before{content:none}
 <section class="panel">
   <div class="panel-head">
     <div><h2>Calorie history</h2><span class="sub">Daily calories logged against your 1,800 kcal limit</span></div>
-    <span class="tag">No stored history</span>
+    <span class="tag">Live data</span>
   </div>
-  <div class="goal-stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+  <div class="goal-stats three-col">
     <div class="goal-stat"><span>Average calories</span><b id="calAvg">—</b></div>
     <div class="goal-stat"><span>Highest day</span><b id="calHigh">—</b></div>
     <div class="goal-stat highlight"><span>Days logged</span><b id="calDays">0</b></div>
@@ -391,7 +398,7 @@ tbody td.empty::before{content:none}
   <div class="panel-head"><div><h2>Daily history</h2><span class="sub">Food entries saved by your WhatsApp bot</span></div><span class="tag">Live data</span></div>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Date</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th><th>Weight</th></tr></thead>
+      <thead><tr><th scope="col">Date</th><th scope="col">Calories</th><th scope="col">Protein</th><th scope="col">Carbs</th><th scope="col">Fat</th><th scope="col">Weight</th></tr></thead>
       <tbody id="historyBody"><tr><td colspan="6" class="empty">No dated history is included in this static website.</td></tr></tbody>
     </table>
   </div>

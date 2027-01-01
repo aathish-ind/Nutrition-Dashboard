@@ -1,7 +1,118 @@
 {
   "schemaVersion": 1,
   "name": "Aathish's Food Database",
-  "description": "A maintained reference list of foods and their nutrition values. Add verified entries here before using them in the tracker.",
-  "nutritionBasis": "Values must state whether they are per 100 g, per 100 ml, or per serving.",
-  "foods": []
+  "description": "A maintained reference list of foods and their nutrition values. Nutrition values are recorded exactly as supplied, with serving sizes.",
+  "nutritionBasis": "Each food entry specifies its serving quantity and unit. Null means the value was not provided.",
+  "foods": [
+    {
+      "id": "oats",
+      "name": "Oats",
+      "aliases": [
+        "plain oats"
+      ],
+      "serving": {
+        "quantity": 100,
+        "unit": "g"
+      },
+      "nutrition": {
+        "calories_kcal": 393,
+        "protein_g": 27,
+        "carbs_g": 55,
+        "fat_g": 8.15,
+        "fiber_g": 9.75
+      },
+      "source": "User-provided nutrition values"
+    },
+    {
+      "id": "whey-protein",
+      "name": "Whey Protein",
+      "aliases": [
+        "whey",
+        "protein powder"
+      ],
+      "serving": {
+        "quantity": 1,
+        "unit": "scoop",
+        "weight_g": 45
+      },
+      "nutrition": {
+        "calories_kcal": 166,
+        "protein_g": 24,
+        "carbs_g": 14.6,
+        "fat_g": 1.28
+      },
+      "source": "User-provided nutrition values"
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "aliases": [],
+      "serving": {
+        "quantity": 500,
+        "unit": "ml"
+      },
+      "nutrition": {
+        "calories_kcal": 235,
+        "protein_g": 16.5,
+        "carbs_g": 25,
+        "fat_g": 7.5
+      },
+      "source": "User-provided nutrition values"
+    },
+    {
+      "id": "whole-eggs",
+      "name": "Whole Eggs",
+      "aliases": [
+        "eggs"
+      ],
+      "serving": {
+        "quantity": 6,
+        "unit": "eggs"
+      },
+      "nutrition": {
+        "calories_kcal": 430,
+        "protein_g": 38,
+        "carbs_g": 2,
+        "fat_g": 29
+      },
+      "source": "User-provided nutrition values"
+    },
+    {
+      "id": "dal-rice",
+      "name": "Dal Rice",
+      "aliases": [
+        "cooked dal rice"
+      ],
+      "serving": {
+        "quantity": 400,
+        "unit": "g",
+        "state": "cooked"
+      },
+      "nutrition": {
+        "calories_kcal": 500,
+        "protein_g": 16,
+        "carbs_g": 90,
+        "fat_g": 7,
+        "fiber_g": 6
+      },
+      "source": "User-provided nutrition values"
+    },
+    {
+      "id": "other-100-kcal",
+      "name": "Other",
+      "aliases": [],
+      "serving": {
+        "quantity": 1,
+        "unit": "entry"
+      },
+      "nutrition": {
+        "calories_kcal": 100,
+        "protein_g": null,
+        "carbs_g": null,
+        "fat_g": null,
+        "fiber_g": null
+      },
+      "source": "User-provided calorie-only entry; macros not supplied"
+    }
+  ]
 }

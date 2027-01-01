@@ -1,5 +1,7 @@
 # Aathish — Nutrition Dashboard
 
+> **Privacy warning:** this repository is public. The current WhatsApp bot starter writes food entries into a public GitHub file, so anyone can read those entries. Do not activate auto-saving until you are comfortable with that. A private version needs authenticated storage and a protected dashboard data endpoint.
+
 A read-only nutrition dashboard for Aathish, with a private WhatsApp AI bot that can add food entries to the shared GitHub nutrition log.
 
 ## Open the dashboard

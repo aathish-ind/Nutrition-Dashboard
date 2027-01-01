@@ -1,5 +1,7 @@
 # Aathish AI Nutrition Bot
 
+> **Privacy warning:** this repository is public. With this starter configuration, every food entry written to `data/nutrition-log.json` will also be publicly readable on GitHub and the published website. Do not deploy the auto-save bot with personal food logs unless you are comfortable making those records public. For private tracking, the log storage and dashboard access must be moved behind authentication (for example, a protected Cloudflare database/API).
+
 A private WhatsApp food logger for the Nutrition Dashboard. It uses the existing `food-database.json`, extracts food names and quantities with the OpenAI Responses API, calculates nutrition from saved database values, and appends matched items to `data/nutrition-log.json`.
 
 ## What it does

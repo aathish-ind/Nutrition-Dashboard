@@ -1,17 +1,29 @@
 # Privacy and data storage
 
-The tracker is a static browser application. Food entries and weight records are stored in the browser's local storage on the device and browser where they were entered.
+This project has two separate data paths. Their privacy properties are different.
 
-## What this means
-- There is no tracker account or hosted nutrition database.
-- Your records do not automatically sync to another device.
+## Dashboard browser data
+
+The standalone tracker can store manually entered food and weight records in browser local storage on the device and browser where they were entered.
+
+- There is no tracker account.
+- Browser-local records do not automatically sync to another device.
 - Clearing site data, using private browsing, or changing browsers can make local records unavailable.
-- Anyone with access to the same browser profile may be able to view the tracker data.
+- Anyone with access to the same browser profile may be able to view locally stored records.
+
+## WhatsApp bot and GitHub log
+
+The optional WhatsApp bot writes food entries to `data/nutrition-log.json` in this public GitHub repository. **That file is publicly readable by anyone.** GitHub Pages also serves the published file to website visitors.
+
+The `ALLOWED_WA_NUMBER` setting limits which sender can ask the bot to write entries. It does not make the repository, log file, or published website private.
+
+Do not log information you are unwilling to publish. For private tracking, move the log to authenticated storage (for example, a protected Cloudflare database/API) and ensure the dashboard requires authorized access.
 
 ## Recommended precautions
-- Export a JSON backup regularly.
-- Keep backups in a private, trusted location.
-- Do not include passwords, access tokens or other secrets in food notes or exported files.
-- Be careful when using shared or public devices.
 
-This document describes the current client-side design; it is not a guarantee about browser, hosting-provider or device-level privacy.
+- Export local records regularly and keep backups in a private, trusted location.
+- Never commit API keys, access tokens, phone numbers, or other secrets.
+- Review repository visibility before enabling the bot.
+- If public food history is not acceptable, do not deploy the GitHub-backed auto-save workflow.
+
+This document describes the current project configuration and is not a guarantee about device, browser, GitHub, or network-level privacy.

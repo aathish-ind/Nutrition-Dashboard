@@ -336,8 +336,8 @@ tbody td.empty::before{content:none}
 
 <div class="layout">
   <section class="panel">
-    <div class="panel-head"><div><h2>Daily nutrition display</h2><span class="sub">Automatically synced from your private WhatsApp food bot</span></div><span class="tag">Bot synced</span></div>
-    <div id="foodList" class="food-list"><div class="empty">Loading your WhatsApp food entries…</div></div>
+    <div class="panel-head"><div><h2>Daily nutrition display</h2><span class="sub">Synced from the public GitHub food log</span></div><span class="tag">Bot synced</span></div>
+    <div id="foodList" class="food-list" aria-live="polite" aria-atomic="true"><div class="empty">Loading your WhatsApp food entries…</div></div>
   </section>
 
   <section class="panel">
@@ -404,7 +404,7 @@ tbody td.empty::before{content:none}
   </div>
 </section>
 
-<p class="page-foot">Read-only nutrition dashboard · Food entries sync from Aathish's private WhatsApp bot</p>
+<p class="page-foot">Read-only nutrition dashboard · Food entries sync from a public GitHub log</p>
 </main>
 
 <script>
@@ -412,7 +412,7 @@ const $=id=>document.getElementById(id);
 const CALORIE_LIMIT=1800, PROTEIN_TARGET=160, CARBS_TARGET=155, FAT_TARGET=60;
 const number=value=>Number.isFinite(Number(value))?Number(value):0;
 const round=value=>Math.round(value*10)/10;
-const dateKey=date=>date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+const dateKey=date=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
 const safeText=value=>String(value??"");
 $("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 

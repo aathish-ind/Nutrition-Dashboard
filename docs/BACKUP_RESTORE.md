@@ -1,16 +1,12 @@
 # Backup and restore
 
-## Create a backup
-1. Open the tracker.
-2. Scroll to **Daily history**.
-3. Select **Export JSON**.
-4. Save the downloaded `aathish-nutrition-history.json` file in a private location.
-5. Repeat periodically and after important updates.
+## Browser-stored records
+Use the export option in the tracker regularly to download a JSON backup. Keep that file somewhere private and separate from the device.
 
-## Restore
-The current tracker provides JSON export but does not yet provide an in-app import button. Do not overwrite your browser storage manually unless you understand the data structure.
+To restore, use the tracker's import option and select a previously exported JSON file. Review the imported records and totals afterward.
 
-For now, retain the export as an archival backup. If you need to restore it, use a future version with an import feature or ask for help validating and migrating the JSON first.
+## WhatsApp GitHub log
+The optional bot stores its log at `data/nutrition-log.json`. Because this file is committed to Git, its history is available in the repository's commit history. You can also download the current JSON file from GitHub and keep a private copy. The public repository itself is not a private backup location.
 
-## Before deleting browser data
-Export a backup first. Browser local storage is not a substitute for a backup.
+## Restore carefully
+Before replacing the log, download a copy of the current file. Restore only a valid JSON document with the expected top-level `entries` array. A restore committed to this public repository makes the restored entries public too. Do not restore entries that you do not want publicly visible.

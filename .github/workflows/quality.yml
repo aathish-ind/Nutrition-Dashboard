@@ -30,3 +30,6 @@ jobs:
 
       - name: Validate nutrition data JSON
         run: node -e "JSON.parse(require('node:fs').readFileSync('food-database.json', 'utf8')); JSON.parse(require('node:fs').readFileSync('data/nutrition-log.json', 'utf8'))"
+
+      - name: Run nutrition data integrity tests
+        run: node --test tests/*.test.mjs

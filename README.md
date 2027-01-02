@@ -2,7 +2,7 @@
 
 > **Privacy warning:** this repository is public. The current WhatsApp bot starter writes food entries into a public GitHub file, so anyone can read those entries. Do not activate auto-saving until you are comfortable with that. A private version needs authenticated storage and a protected dashboard data endpoint.
 
-A read-only nutrition dashboard for Aathish, with a private WhatsApp AI bot that can add food entries to the shared GitHub nutrition log.
+A read-only nutrition dashboard for Aathish, with a WhatsApp AI bot that can add food entries to the shared GitHub nutrition log.
 
 ## Open the dashboard
 
@@ -34,7 +34,7 @@ The bot is designed for Cloudflare Workers Free, but OpenAI API usage and WhatsA
 ## Security
 
 - API keys and tokens must be stored as Cloudflare Worker secrets, never in the public website or repository.
-- The bot accepts messages only from the phone number configured in its private `ALLOWED_WA_NUMBER` secret.
+- The bot accepts messages only from the phone number configured in the `ALLOWED_WA_NUMBER` secret. This sender restriction does not make the GitHub log private.
 - Incoming webhook signatures are verified before processing.
 - The dashboard is read-only; the bot writes the shared log through the GitHub Contents API.
 

@@ -29,7 +29,7 @@ test("nutrition log has the expected empty-or-populated structure", () => {
   assert.ok(Array.isArray(log.entries));
   for (const entry of log.entries) {
     assert.ok(typeof entry.id === "string" && entry.id.length > 0);
-    assert.ok(/^\\d{4}-\\d{2}-\\d{2}$/.test(entry.date));
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(entry.date));
     assert.ok(typeof entry.food === "string" && entry.food.length > 0);
     assert.ok(Number.isFinite(entry.quantity) && entry.quantity > 0);
     assert.ok(typeof entry.unit === "string" && entry.unit.length > 0);
